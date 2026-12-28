@@ -9,8 +9,6 @@ import (
 	"fmt"
 	"io"
 	"os"
-
-	"sigs.k8s.io/release-utils/helpers"
 )
 
 // PackFilesToBundle creates the jsonl file at bundle and writes to it the
@@ -31,7 +29,7 @@ func PackFilesToBundle(bundle string, paths []string) error {
 // JSON document, such as a jsonl file, contributes one line per document.
 func PackFilesToStream(w io.Writer, paths []string) error {
 	for _, path := range paths {
-		if helpers.IsDir(path) {
+		if info, err := os.Stat(path); err == nil && info.IsDir() {
 			if err := FlattenJSONDirectoryToWriter(w, path); err != nil {
 				return err
 			}
